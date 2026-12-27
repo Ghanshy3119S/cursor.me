@@ -75,23 +75,10 @@ No box, no squircle — the floating **Orbit Comet** cursor chevron stays crisp 
   <img src="docs/images/icon-showcase.png" alt="cursor.me Transparent Icon & 6 Animated Tray States" width="100%" />
 </p>
 
-### Fluid Activation Morph (Default ↔ Comet)
-<p align="center">
-  <img src="docs/images/cursor-morph.png" alt="Hotspot-pinned Euclidean SDF Morph Sequences" width="100%" />
-</p>
-
 ### 5 Native Frosted Popup Styles (`01 rail` – `05 capsule`)
 <p align="center">
   <img src="docs/images/popup-designs.png" alt="5 Native Cursor Whisper Popup Designs" width="100%" />
 </p>
-
-<details>
-<summary><strong>Preview all 14 Windows cursor types styled with 04 Comet</strong></summary>
-<br />
-<p align="center">
-  <img src="docs/images/cursor-14-types.png" alt="All 14 Windows Cursor Types" width="100%" />
-</p>
-</details>
 
 ---
 
