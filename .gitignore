@@ -1,0 +1,25 @@
+# cursor.me — Git ignore rules
+# Note: attach compiled cursor.me.exe and cursor.me-Setup.exe to GitHub Releases
+# rather than committing large binaries directly to git.
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+data/
+logs/
+reports/
+*.log
+*.tmp
+*.exe
+*.msi
+*.zip
+*.7z
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

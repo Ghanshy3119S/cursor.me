@@ -1,0 +1,36 @@
+THIRD-PARTY NOTICES & CURSOR THEME CREDITS
+============================================
+
+cursor.me Application
+---------------------
+Copyright (c) 2026 ghanshyamnishad.me. All rights reserved.
+Website: https://ghanshyamnishad.me
+
+Bundled Optional Cursor Theme: "MacOS Pack" (17 standard Windows cursors)
+-------------------------------------------------------------------------
+Based on cursor artwork by:
+  - jimmyxd2        (https://ko-fi.com/jimmyxd2)
+  - antiden         (https://vk.com/antiden)
+  - mac-cursors     (https://mac-cursors.netlify.app)
+with modifications from the macOS-Cursor-Pack-FULL-RECOMMENDED package.
+
+IMPORTANT ATTRIBUTION NOTES:
+  - NOT affiliated with, sponsored by, or endorsed by Apple Inc.
+  - cursor.me bundles ONLY the 17 static/animated standard cursor files
+    (.cur / .ani) and applies them via standard Windows cursor registry APIs.
+  - cursor.me does NOT bundle, download, or install Windhawk or inject code
+    into running processes. For reference, the original upstream full pack
+    credited "Cursor Override" by Basti (MIT license,
+    github.com/sebastianheder01) and "Pointer Afterimage Motion Blur" by
+    sidlikesgrapess (Unlicense, github.com/sidlikesgrapess/CursorMotionBlur).
+  - If redistributing this installer publicly, confirm redistribution rights
+    for the cursor artwork directly with the original authors above.
+
+Open-Source Python Libraries Bundled
+------------------------------------
+  - PyInstaller (GPLv2 with bootloader exception)
+  - Pillow (MIT-CMU / HPND)
+  - psutil (BSD-3-Clause)
+  - pystray (LGPLv3)
+  - Rich (MIT)
+  - six (MIT)

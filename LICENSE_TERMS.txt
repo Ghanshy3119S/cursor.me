@@ -1,0 +1,55 @@
+CURSOR.ME — EARLY BETA TERMS, CONDITIONS & END-USER LICENSE AGREEMENT
+====================================================================
+Version: 1.0.0-beta.1 (Early Beta)
+Copyright (c) 2026 ghanshyamnishad.me. All rights reserved.
+Website: https://ghanshyamnishad.me
+
+Please read these terms carefully before installing or using cursor.me.
+
+1. LICENSE GRANT
+   cursor.me grants you a personal, non-exclusive, revocable license to install
+   and run this software on Windows systems you own or are authorized to manage.
+   All copyrights, branding, source code, and design assets belong exclusively
+   to ghanshyamnishad.me unless otherwise credited.
+
+2. EARLY BETA STATUS
+   This release (v1.0.0-beta.1) is an Early Beta. Features, UI layouts, and
+   detection heuristics may change between updates. Back up important work and
+   keep the "Restore Default Cursor" shortcut available.
+
+3. SYSTEM & NETWORK CONTROLS (DEFENSIVE USE ONLY)
+   cursor.me interacts with Windows cursors, clipboard history (RAM-only),
+   Windows Firewall rules (CURSORME_*), hosts sinkhole blocks, adapter DNS
+   settings, and non-protected Windows services ONLY for defensive monitoring
+   and user-requested control. Do not use cursor.me on systems you do not own
+   or lack explicit permission to administer.
+
+4. PRIVACY & LOCAL-FIRST GUARANTEE
+   - Clipboard Vault entries remain strictly in RAM and are wiped on exit.
+   - Secrets, API keys, private keys, and password fields are excluded.
+   - Bug reports generated in-app remain on your local disk unless you choose
+     to share them, and automatically redact secrets and omit remote IPs/MACs.
+   - Account/license activation in this beta operates locally (offline mode);
+     no email or license key is transmitted to external servers.
+
+5. INTEGRITY & NO WARRANTY
+   This software is provided "AS IS", without warranty of any kind, express or
+   implied, including fitness for a particular purpose or uninterrupted defense.
+   Verify installer authenticity using the accompanying SHA256SUMS.txt file.
+   In no event shall ghanshyamnishad.me be liable for indirect, incidental, or
+   consequential damages arising from use of this Early Beta software.
+
+6. TERMINATION & UNINSTALLATION
+   You may stop using cursor.me at any time. Uninstalling runs the automatic
+   cursor restoration routine (--restore-theme) and leaves unrelated Windows
+   firewall rules untouched.
+
+7. THIRD-PARTY CURSOR THEME CREDITS
+   The optional bundled "MacOS Pack" (17 standard .cur/.ani cursor files) is
+   based on artwork by jimmyxd2 (ko-fi.com/jimmyxd2), antiden (vk.com/antiden),
+   and mac-cursors.netlify.app, with modifications. NOT affiliated with or
+   endorsed by Apple Inc. cursor.me does NOT bundle or install Windhawk.
+   See THIRD_PARTY_NOTICES.txt for full open-source and artwork attributions.
+
+By installing or launching cursor.me, you agree to these Terms & Conditions.
+Copyright (c) 2026 ghanshyamnishad.me. All rights reserved.

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cursor.me</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/icon-256.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png" />
+  <link rel="shortcut icon" href="/cursor_me.ico" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon-64.png" alt="" class="brand-icon" />
+        <span class="brand-name">cursor.me</span>
+        <span class="status-dot" id="topDot"></span>
+        <span class="sep">|</span>
+        <span class="muted" id="cursorState">cursor: normal</span>
+        <span class="perm" id="adminPill">user</span>
+        <span class="perm plan" id="planPill">community</span>
+        <span class="perm beta-pill">early beta</span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="overview" class="tab active">overview</button>
+        <button data-tab="traffic" class="tab">traffic</button>
+        <button data-tab="apps" class="tab">apps</button>
+        <button data-tab="services" class="tab">services</button>
+        <button data-tab="wifi" class="tab">wifi</button>
+        <button data-tab="powers" class="tab">powers</button>
+        <button data-tab="config" class="tab">config</button>
+      </nav>
+    </header>
+
+    <main class="body">
+      <!-- overview -->
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="status-line" id="statusLine">status: ok // shield 100%</div>
+            <div class="headline" id="headline">all quiet on subnet</div>
+            <div class="subline" id="subline">default cursor always · fluid comet morph on active events · direct traffic control</div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" id="btnScan">scan_wifi</button>
+            <button class="btn" id="btnClipVault">clipboard</button>
+            <button class="btn" id="btnLastAlert">last alert</button>
+            <button class="btn" id="btnHeroPalette">palette</button>
+            <button class="btn invert" id="btnLockdown">lockdown</button>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="m-label">down / up</div>
+            <div class="m-row">
+              <div class="m-val" id="mSpeed">0K / 0K</div>
+              <svg id="sparkSvg" class="spark" viewBox="0 0 64 20" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="m-label">wifi_devs</div>
+            <div class="m-val" id="mWifi">0 active</div>
+          </div>
+          <div class="metric-card">
+            <div class="m-label">apps_net</div>
+            <div class="m-val" id="mApps">0 online</div>
+          </div>
+          <div class="metric-card">
+            <div class="m-label">alerts</div>
+            <div class="m-val ok" id="mAlerts">0 open</div>
+          </div>
+        </div>
+
+        <!-- World Traffic Map -->
+        <div class="map-panel">
+          <div class="map-head">
+            <span class="m-label">world_traffic // <span id="mapMeta" class="map-meta-sub">mapping live endpoints...</span></span>
+            <div class="map-legend">
+              <span class="lg-item"><i class="lg-dot ok"></i>safe</span>
+              <span class="lg-item"><i class="lg-dot warn"></i>check</span>
+              <span class="lg-item"><i class="lg-dot bad"></i>alert</span>
+              <button class="pill-mini" id="btnOpenReport">full report →</button>
+            </div>
+          </div>
+          <div id="worldMapMount"></div>
+        </div>
+
+        <div class="quick-shields">
+          <span class="m-label">live //</span>
+          <span class="sh-item" id="shAds">ads: off</span>
+          <span class="sh-item" id="shAdult">adult: off</span>
+          <span class="sh-item on" id="shAuto">auto: on</span>
+          <span class="sh-item" id="shClean">clean: on</span>
+          <span class="sh-item" id="shXray">xray: on</span>
+          <span class="sh-item" id="shDl">dl_watch: on</span>
+          <span class="sh-item on" id="shPopup">popup: chip</span>
+          <span class="sh-item" id="shDns">dns: dhcp</span>
+        </div>
+
+        <div class="feed-block">
+          <div class="feed-head">
+            <span class="m-label">events //</span>
+            <div class="feed-actions">
+              <button class="pill-mini" id="btnSimLoop">sim loop: off</button>
+              <button class="pill-mini danger" id="btnSimAttack">test alert</button>
+              <button class="pill-mini" id="btnClearAlerts">clear alerts</button>
+            </div>
+          </div>
+          <div class="feed" id="feedList"></div>
+        </div>
+      </section>
+
+      <!-- traffic -->
+      <section class="page" id="page-traffic">
+        <div class="sec-bar wrap">
+          <div class="seg-group" id="trafficFilters">
+            <button class="seg-btn active" data-tf="all">all</button>
+            <button class="seg-btn" data-tf="outbound">outbound</button>
+            <button class="seg-btn" data-tf="listen">listen</button>
+            <button class="seg-btn" data-tf="warn">check/warn</button>
+            <button class="seg-btn" data-tf="blocked">blocked</button>
+          </div>
+          <div class="feed-actions">
+            <input id="trafficSearch" class="search-input" type="text" placeholder="filter app, ip, port, country, org..." />
+            <button class="pill-mini" id="btnExportCsv">export csv</button>
+            <button class="pill-mini" id="btnExportJson">export json</button>
+          </div>
+        </div>
+
+        <div class="country-strip" id="countryStrip"></div>
+
+        <div class="tr-head">
+          <span>app / pid</span>
+          <span>destination (what goes where)</span>
+          <span>location / org</span>
+          <span>dir · state</span>
+          <span class="right">control</span>
+        </div>
+        <div id="trafficList"></div>
+      </section>
+
+      <!-- apps (direct process control) -->
+      <section class="page" id="page-apps">
+        <div id="appsUndoBar" class="undo-bar hidden"></div>
+        <div class="sec-bar wrap" style="margin-bottom:4px;">
+          <span class="muted" id="appsSummary">live network processes</span>
+          <input id="appsSearch" class="search-input" type="text" placeholder="filter app, pid, service, port..." />
+        </div>
+        <div class="t-head apps-grid">
+          <span>process / pid</span>
+          <span>destinations · services</span>
+          <span class="right">links</span>
+          <span class="right">direct control</span>
+        </div>
+        <div id="appsList"></div>
+      </section>
+
+      <!-- services (direct Windows service control) -->
+      <section class="page" id="page-services">
+        <div class="sec-bar wrap">
+          <div class="seg-group" id="svcFilters">
+            <button class="seg-btn active" data-sf="net">network / active</button>
+            <button class="seg-btn" data-sf="all">all services</button>
+          </div>
+          <div class="feed-actions">
+            <input id="svcSearch" class="search-input" type="text" placeholder="filter service name, pid, port..." />
+            <button class="pill-mini" id="btnSvcRefresh">refresh</button>
+          </div>
+        </div>
+        <div class="t-head svc-grid">
+          <span>service / display</span>
+          <span>pid · ports</span>
+          <span>status · start</span>
+          <span class="right">control</span>
+        </div>
+        <div id="servicesList"></div>
+      </section>
+
+      <!-- wifi -->
+      <section class="page" id="page-wifi">
+        <div class="sec-bar">
+          <span class="muted" id="wifiSummary">subnet</span>
+          <div class="feed-actions">
+            <button class="pill-mini" id="btnApprove">approve all new</button>
+            <button class="pill-mini" id="btnRescan">rescan</button>
+          </div>
+        </div>
+        <div id="devicesList"></div>
+      </section>
+
+      <!-- powers -->
+      <section class="page" id="page-powers">
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">system_adblock</div>
+            <div class="cfg-desc">one-click system ad &amp; tracker shield (adguard dns + reversible hosts block)</div>
+          </div>
+          <button class="toggle-pill" id="pwAdblock"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">adult_site_ban</div>
+            <div class="cfg-desc">network-wide adult site ban (adguard family dns + tagged hosts block)</div>
+          </div>
+          <button class="toggle-pill" id="pwAdult"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">hosts_ads_only</div>
+            <div class="cfg-desc">toggle only the tagged CURSORME-ADS block inside windows hosts</div>
+          </div>
+          <button class="toggle-pill" id="pwHostsAds"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">explorer_right_click_preview</div>
+            <div class="cfg-desc">adds "Quick Preview (cursor.me)" when you right-click any file</div>
+          </div>
+          <button class="toggle-pill" id="pwCtxMenu"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">auto_solve_defense</div>
+            <div class="cfg-desc">auto-seals firewall on real tor/scan/arp threats &amp; auto-blocks phishing domains (never on test drills)</div>
+          </div>
+          <div class="feed-actions">
+            <button class="pill-mini" id="btnUndoAutoBlocks">undo auto-blocks (0)</button>
+            <button class="toggle-pill" id="pwAutoSolve"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">firewall_lockdown</div>
+            <div class="cfg-desc">blocks unsolicited inbound ports, tor (9001-9150), and high-risk ports</div>
+          </div>
+          <button class="toggle-pill" id="pwLockdown"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="dns-section">
+          <div class="sec-bar">
+            <span class="m-label" id="dnsIface">dns_shield // select preset</span>
+            <div class="feed-actions">
+              <button class="pill-mini" id="btnFlushDns">flush dns</button>
+              <button class="pill-mini" id="btnCheckClip">scan clipboard</button>
+            </div>
+          </div>
+          <div class="dns-grid" id="dnsGrid"></div>
+        </div>
+
+        <div class="dns-section">
+          <div class="sec-bar wrap">
+            <span class="m-label">firewall_rules &amp; local_divert // <span id="fwCount">0 active</span></span>
+            <div class="feed-actions">
+              <button class="pill-mini danger" id="btnFwClearAll">clear all custom</button>
+            </div>
+          </div>
+
+          <div class="fw-builder">
+            <select id="fwKind" class="fw-input fw-sel">
+              <option value="ip">block ip / cidr</option>
+              <option value="port">block port</option>
+              <option value="app">block app (.exe)</option>
+              <option value="divert">divert domain → sinkhole</option>
+            </select>
+            <input id="fwTarget" class="fw-input fw-grow" type="text" placeholder="e.g. 198.51.100.42 or evil.com or 4444" />
+            <select id="fwDir" class="fw-input fw-sel">
+              <option value="both">dir: both</option>
+              <option value="out">dir: out</option>
+              <option value="in">dir: in</option>
+            </select>
+            <select id="fwExtra" class="fw-input fw-sel">
+              <option value="TCP">tcp</option>
+              <option value="UDP">udp</option>
+              <option value="0.0.0.0">sink 0.0.0.0</option>
+              <option value="127.0.0.1">sink 127.0.0.1</option>
+            </select>
+            <button class="btn invert" id="btnFwAdd">add rule</button>
+          </div>
+          <div class="cfg-desc" style="margin:2px 2px 8px;">divert routes domains locally to 0.0.0.0 / 127.0.0.1 (zero external forwarding). all rules are reversible.</div>
+
+          <div class="sec-bar wrap" style="border-bottom:1px solid var(--line);padding-bottom:8px;">
+            <div class="seg-group" id="fwFilters">
+              <button class="seg-btn active" data-ff="all">all</button>
+              <button class="seg-btn" data-ff="ip">ip</button>
+              <button class="seg-btn" data-ff="port">port</button>
+              <button class="seg-btn" data-ff="app">app</button>
+              <button class="seg-btn" data-ff="divert">divert</button>
+              <button class="seg-btn" data-ff="in">in</button>
+              <button class="seg-btn" data-ff="out">out</button>
+            </div>
+            <input id="fwSearch" class="search-input" type="text" placeholder="filter rules..." />
+          </div>
+          <div id="fwRulesList"></div>
+        </div>
+      </section>
+
+      <!-- config -->
+      <section class="page" id="page-config">
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">account_&_license</div>
+            <div class="cfg-desc" id="licenseSummary">local license status</div>
+          </div>
+          <div class="feed-actions">
+            <button class="pill-mini" id="btnLicenseInfo">license info</button>
+            <button class="pill-mini" id="btnReplayGuide">replay guide</button>
+            <button class="pill-mini" id="btnManageLicense">manage license</button>
+            <button class="pill-mini danger" id="btnSignOut">sign out</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">early_beta // github updates &amp; bug reports</div>
+            <div class="cfg-desc" id="updateSummary">v1.0.0-beta.1 · ghanshyamnishad.me/tools/cursor.me · GitHub Releases</div>
+          </div>
+          <div class="feed-actions">
+            <button class="pill-mini" id="btnCheckUpdate">check updates</button>
+            <button class="pill-mini danger" id="btnBugReport">report bug</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">comet_cursor_engine</div>
+            <div class="cfg-desc">stays your default system cursor and fluidly morphs into 04 comet when active</div>
+          </div>
+          <button class="toggle-pill" id="swCursorGlow"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">cursor_active_when</div>
+            <div class="cfg-desc">events: default cursor always, morphs on scans/alerts/whispers · browsers: web browsers only</div>
+          </div>
+          <div class="seg-group" id="cursorModePicker">
+            <button class="seg-btn cm-btn" data-cm="events">events</button>
+            <button class="seg-btn cm-btn" data-cm="browsers">browsers</button>
+            <button class="seg-btn cm-btn" data-cm="always">always</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">all_cursor_types</div>
+            <div class="cfg-desc">applies the comet design to typing i-beam, link hand, wait, crosshair, resize &amp; move cursors</div>
+          </div>
+          <button class="toggle-pill" id="swCursorAll"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">macos_cursor_theme</div>
+            <div class="cfg-desc">bundled 17-cursor pack · artwork by jimmyxd2, antiden &amp; mac-cursors.netlify.app (not Apple)</div>
+          </div>
+          <div class="feed-actions">
+            <button class="pill-mini" id="btnInstallTheme">install theme</button>
+            <button class="pill-mini" id="btnRestoreTheme">restore previous</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">cursor_fps</div>
+            <div class="cfg-desc">smoothness preset (constant speed · ram-cached · sleeps when idle)</div>
+          </div>
+          <div class="seg-group" id="fpsPicker">
+            <button class="seg-btn fps-btn" data-fps="20">eco 20</button>
+            <button class="seg-btn fps-btn" data-fps="30">std 30</button>
+            <button class="seg-btn fps-btn" data-fps="60">pro 60</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">cursor_whisper_popup</div>
+            <div class="cfg-desc">frosted micro-popup beside any cursor icon (auto-measured, 120hz lock)</div>
+          </div>
+          <button class="toggle-pill" id="swWhisper"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">popup_design</div>
+            <div class="cfg-desc">click any style to apply and preview live right beside your cursor</div>
+          </div>
+          <div class="seg-group" id="whisperStylePicker">
+            <button class="seg-btn ws-btn" data-ws="rail">01 rail</button>
+            <button class="seg-btn ws-btn" data-ws="chip">02 chip</button>
+            <button class="seg-btn ws-btn" data-ws="chain">03 chain</button>
+            <button class="seg-btn ws-btn" data-ws="term">04 term</button>
+            <button class="seg-btn ws-btn" data-ws="capsule">05 capsule</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">selection_whisper</div>
+            <div class="cfg-desc">quiet link scanner — ignores normal text/code/paths on drag; ctrl+alt+d checks anything</div>
+          </div>
+          <button class="toggle-pill" id="swSelWhisper"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">auto_clean_links</div>
+            <div class="cfg-desc">strips tracking params (utm_*, fbclid, si, x/ig/amazon junk) on copy</div>
+          </div>
+          <button class="toggle-pill" id="swAutoClean"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">paste_intent_clipboard</div>
+            <div class="cfg-desc">ctrl+alt+v opens ram-only vault · auto-opens on empty ctrl+v or double ctrl+v · warns on risky links</div>
+          </div>
+          <button class="toggle-pill" id="swPasteIntent"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">wheel_clipboard</div>
+            <div class="cfg-desc">hold shortcut + scroll wheel to flick through clipboard beside cursor</div>
+          </div>
+          <button class="toggle-pill" id="swWheelClip"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">wheel_shortcut</div>
+            <div class="cfg-desc">choose key/button held with scroll wheel (ctrl+scroll zoom untouched)</div>
+          </div>
+          <div class="seg-group" id="wheelTriggerPicker">
+            <button class="seg-btn wt-btn" data-wt="alt">alt</button>
+            <button class="seg-btn wt-btn" data-wt="lmb">left-click</button>
+            <button class="seg-btn wt-btn" data-wt="rmb">right-click</button>
+            <button class="seg-btn wt-btn" data-wt="shift_alt">shift+alt</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">wheel_auto_paste</div>
+            <div class="cfg-desc">auto-pastes only inside real editable fields (skips desktop, explorer &amp; passwords)</div>
+          </div>
+          <button class="toggle-pill" id="swWheelAutopaste"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">link_xray</div>
+            <div class="cfg-desc">safe head-only unmask for bit.ly / tinyurl / t.co</div>
+          </div>
+          <button class="toggle-pill" id="swLinkXray"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">downloads_sentinel</div>
+            <div class="cfg-desc">watches downloads/ for risky .exe, double-extensions, and zips with scripts</div>
+          </div>
+          <button class="toggle-pill" id="swDlSentinel"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">auto_solve_defense</div>
+            <div class="cfg-desc">automatically mitigates real threats (reversible · alt+i inspects last alert)</div>
+          </div>
+          <button class="toggle-pill" id="swAutoSolve"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">tray_icon_anim</div>
+            <div class="cfg-desc">subtle indicator in the windows taskbar corner</div>
+          </div>
+          <button class="toggle-pill" id="swTrayAnim"><span class="tp-dot"></span><span class="tp-lbl">on</span></button>
+        </div>
+
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-name">mute_toast_banners</div>
+            <div class="cfg-desc">silence windows notification banners</div>
+          </div>
+          <button class="toggle-pill" id="swMute"><span class="tp-dot"></span><span class="tp-lbl">off</span></button>
+        </div>
+
+        <div class="test-row">
+          <span class="muted">diagnostics //</span>
+          <button class="pill-mini" id="btnSimLoopCfg">sim loop: off</button>
+          <button class="pill-mini danger" id="btnSimAttackCfg">test alert</button>
+          <button class="pill-mini" data-test="fake">fake_link</button>
+          <button class="pill-mini" data-test="tor">tor_9050</button>
+          <button class="pill-mini" data-test="scan">port_scan</button>
+          <button class="pill-mini" data-test="router">router_id</button>
+          <button class="pill-mini" data-test="restore">reset_cursor</button>
+          <button class="pill-mini" id="btnPalette">palette</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="muted" id="footMeta">127.0.0.1 loopback</span>
+      <span class="toast" id="toastMsg"></span>
+      <span class="muted" style="font-size:10px;">© 2026 ghanshyamnishad.me</span>
+      <button class="txt-btn quit" id="btnQuit">quit &amp; restore cursor</button>
+    </footer>
+  </div>
+
+  <!-- Custom Obsidian Glass Confirm Dialog (replaces browser confirm/alert) -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card confirm-card">
+      <div class="modal-head">
+        <span class="modal-badge warn" id="cmBadge">CONFIRM</span>
+        <span class="muted" id="cmSub">cursor.me</span>
+      </div>
+      <div class="modal-title" id="cmTitle">confirm action</div>
+      <div class="modal-desc" id="cmDesc">are you sure?</div>
+      <div class="modal-actions">
+        <button class="btn" id="cmCancel">cancel</button>
+        <button class="btn invert" id="cmOk">confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Deep Process Inspector Modal -->
+  <div id="procModal" class="modal-backdrop hidden">
+    <div class="modal-card proc-card">
+      <div class="modal-head">
+        <div class="brand">
+          <span class="modal-badge ok" id="pmBadge">PROCESS</span>
+          <span class="modal-title-inline" id="pmName">app</span>
+          <span class="muted" id="pmPid">pid 0</span>
+        </div>
+        <button class="pill-mini" id="pmClose">close (esc)</button>
+      </div>
+      <div class="proc-body" id="pmBody">loading...</div>
+      <div class="modal-actions" id="pmActions"></div>
+    </div>
+  </div>
+
+  <!-- Sign-In & Licensing Gate (matching Obsidian Glass design) -->
+  <div id="authGate" class="modal-backdrop full-gate hidden">
+    <div class="modal-card auth-card">
+      <div class="auth-brand">
+        <img src="/icon-64.png" alt="" class="brand-icon" />
+        <div>
+          <div class="auth-title">cursor.me</div>
+          <div class="auth-sub">living cursor security &amp; direct traffic control · v1.0.0-beta.1 (early beta)</div>
+        </div>
+        <span class="perm" style="margin-left:auto;">offline-local</span>
+      </div>
+
+      <div class="seg-group auth-tabs" id="authTabs">
+        <button class="seg-btn active" data-at="signin">sign in</button>
+        <button class="seg-btn" data-at="activate">activate key</button>
+        <button class="seg-btn" data-at="free">free / trial</button>
+      </div>
+
+      <div class="auth-pane active" id="auth-signin">
+        <label class="field-lbl">email</label>
+        <input id="auEmail" class="fw-input field-full" type="email" placeholder="you@domain.com" />
+        <label class="field-lbl">display name (optional)</label>
+        <input id="auName" class="fw-input field-full" type="text" placeholder="your name" />
+        <label class="field-lbl">license key (optional for community tier)</label>
+        <input id="auKey" class="fw-input field-full" type="text" placeholder="CME-PRO-XXXX-YYYY" />
+        <button class="btn invert field-full" id="btnAuthSignIn" style="margin-top:12px;">sign in &amp; continue</button>
+      </div>
+
+      <div class="auth-pane" id="auth-activate">
+        <label class="field-lbl">license key</label>
+        <input id="actKey" class="fw-input field-full" type="text" placeholder="CME-PRO-XXXX-YYYY or CME-TEAM-XXXX-YYYY" />
+        <label class="field-lbl">email (optional)</label>
+        <input id="actEmail" class="fw-input field-full" type="email" placeholder="you@domain.com" />
+        <button class="btn invert field-full" id="btnAuthActivate" style="margin-top:12px;">activate license</button>
+      </div>
+
+      <div class="auth-pane" id="auth-free">
+        <div class="plan-grid">
+          <div class="plan-box">
+            <div class="plan-name">community</div>
+            <div class="plan-desc">free local monitoring, living cursor, clipboard vault, ad/dns shields.</div>
+            <button class="btn field-full" id="btnStartCommunity">continue free</button>
+          </div>
+          <div class="plan-box accent">
+            <div class="plan-name">pro 7-day trial</div>
+            <div class="plan-desc">full direct traffic control, service manager &amp; firewall divert rules.</div>
+            <button class="btn invert field-full" id="btnStartTrial">start 7-day trial</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-note" id="authMsg">© 2026 ghanshyamnishad.me · offline-verified local license store.</div>
+    </div>
+  </div>
+
+  <!-- License & Build Integrity Info Modal -->
+  <div id="licenseInfoModal" class="modal-backdrop hidden">
+    <div class="modal-card proc-card" style="max-width:520px;">
+      <div class="modal-head">
+        <div class="brand">
+          <span class="modal-badge ok">LICENSE INFO</span>
+          <span class="modal-title-inline">cursor.me · early beta</span>
+        </div>
+        <button class="pill-mini" id="liClose">close (esc)</button>
+      </div>
+      <div class="proc-body" id="liBody">loading...</div>
+      <div class="modal-actions">
+        <button class="btn" id="liCheckUpd">check updates</button>
+        <button class="btn invert" id="liOpenBug">report bug</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Privacy-Safe Bug Report Modal -->
+  <div id="bugModal" class="modal-backdrop hidden">
+    <div class="modal-card auth-card" style="max-width:520px;">
+      <div class="modal-head">
+        <div class="brand">
+          <span class="modal-badge warn">BUG REPORT</span>
+          <span class="modal-title-inline">early beta feedback</span>
+        </div>
+        <button class="pill-mini" id="bgClose">close (esc)</button>
+      </div>
+      <label class="field-lbl">area</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="bgArea" class="fw-input">
+          <option value="cursor">cursor / morph</option>
+          <option value="popup">cursor popup</option>
+          <option value="clipboard">clipboard / wheel</option>
+          <option value="traffic">traffic / map</option>
+          <option value="services">apps / services</option>
+          <option value="installer">installer / setup</option>
+          <option value="general">general</option>
+        </select>
+        <select id="bgSev" class="fw-input">
+          <option value="normal">severity: normal</option>
+          <option value="low">severity: low</option>
+          <option value="high">severity: high</option>
+          <option value="crash">severity: crash</option>
+        </select>
+      </div>
+      <label class="field-lbl">short summary</label>
+      <input id="bgSummary" class="fw-input field-full" type="text" placeholder="e.g. popup clipped on second monitor" />
+      <label class="field-lbl">steps to reproduce</label>
+      <textarea id="bgSteps" class="fw-input field-full" rows="4" placeholder="1. opened ...  2. clicked ...  3. saw ..." style="resize:vertical;font-family:var(--mono);"></textarea>
+      <label class="field-lbl" style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+        <input id="bgLogs" type="checkbox" checked /> include scrubbed runtime_errors.log tail (no IPs, keys, or clipboard)
+      </label>
+      <div class="auth-note" id="bgMsg">saved locally to %LOCALAPPDATA%\cursor.me\reports\ (never uploaded automatically).</div>
+      <div class="modal-actions">
+        <button class="btn" id="bgOpenFolder">open reports</button>
+        <button class="btn" id="bgCopyLast">copy markdown</button>
+        <button class="btn invert" id="bgSubmit">save report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Detailed Quick Guide (4 crisp steps) -->
+  <div id="guideModal" class="modal-backdrop full-gate hidden">
+    <div class="modal-card guide-card">
+      <div class="modal-head">
+        <span class="modal-badge ok" id="gdStepBadge">STEP 1 OF 4</span>
+        <button class="txt-btn" id="btnGuideSkip">skip guide</button>
+      </div>
+      <div id="gdContent" class="guide-body"></div>
+      <div class="modal-actions between">
+        <div class="gd-dots" id="gdDots"></div>
+        <div class="feed-actions">
+          <button class="btn" id="btnGuidePrev">back</button>
+          <button class="btn" id="btnGuideTry">preview live</button>
+          <button class="btn invert" id="btnGuideNext">next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/world_map.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
